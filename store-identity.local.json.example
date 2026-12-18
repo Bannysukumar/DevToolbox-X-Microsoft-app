@@ -1,0 +1,7 @@
+{
+  "identityName": "PASTE_PARTNER_CENTER_PACKAGE_IDENTITY_NAME",
+  "publisher": "CN=PASTE_PARTNER_CENTER_PUBLISHER_ID",
+  "publisherDisplayName": "PASTE_PUBLISHER_DISPLAY_NAME",
+  "applicationId": "DevToolboxX",
+  "displayName": "DevToolbox X"
+}

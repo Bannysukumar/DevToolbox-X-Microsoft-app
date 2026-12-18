@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 16% 7%;
+  --foreground: 210 20% 96%;
+  --card: 220 14% 10%;
+  --card-foreground: 210 20% 96%;
+  --popover: 220 14% 11%;
+  --popover-foreground: 210 20% 96%;
+  --primary: 199 89% 48%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 220 12% 16%;
+  --secondary-foreground: 210 20% 90%;
+  --muted: 220 12% 14%;
+  --muted-foreground: 215 12% 58%;
+  --accent: 220 14% 18%;
+  --accent-foreground: 210 20% 96%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 220 12% 18%;
+  --input: 220 12% 18%;
+  --ring: 199 89% 48%;
+  --sidebar: 220 16% 8%;
+  --sidebar-foreground: 210 15% 85%;
+  --sidebar-border: 220 12% 14%;
+  --sidebar-accent: 220 14% 13%;
+  --success: 152 60% 42%;
+  --warning: 38 92% 50%;
+  --radius: 0.65rem;
+}
+
+.light {
+  --background: 210 20% 98%;
+  --foreground: 222 24% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 24% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 24% 12%;
+  --primary: 199 89% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 16% 93%;
+  --secondary-foreground: 222 24% 16%;
+  --muted: 210 16% 94%;
+  --muted-foreground: 215 14% 42%;
+  --accent: 210 16% 92%;
+  --accent-foreground: 222 24% 12%;
+  --destructive: 0 72% 48%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 214 16% 88%;
+  --input: 214 16% 88%;
+  --ring: 199 89% 42%;
+  --sidebar: 210 20% 97%;
+  --sidebar-foreground: 222 18% 24%;
+  --sidebar-border: 214 16% 90%;
+  --sidebar-accent: 210 16% 94%;
+  --success: 152 55% 36%;
+  --warning: 38 92% 45%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(14, 165, 233, 0.08), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(56, 189, 248, 0.05), transparent 50%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.28);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.45);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-lg border border-border/80 bg-card/80 shadow-soft backdrop-blur-sm;
+  }
+
+  .tool-panel {
+    @apply flex h-full min-h-0 flex-col gap-3;
+  }
+
+  .mono-box {
+    @apply rounded-md border border-border bg-muted/40 font-mono text-sm;
+  }
+}

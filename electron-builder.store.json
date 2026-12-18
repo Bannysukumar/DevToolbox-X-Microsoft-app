@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "extends": null,
+  "appId": "com.devtoolboxx.app",
+  "productName": "DevToolbox X",
+  "copyright": "Copyright © 2026 DevToolbox X",
+  "directories": {
+    "output": "release/store",
+    "buildResources": "resources"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-electron/**/*",
+    "package.json"
+  ],
+  "asar": true,
+  "win": {
+    "target": [
+      {
+        "target": "appx",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "resources/icons/icon.ico",
+    "requestedExecutionLevel": "asInvoker",
+    "signAndEditExecutable": false
+  },
+  "appx": {
+    "identityName": "REPLACE_WITH_PARTNER_CENTER_IDENTITY_NAME",
+    "publisher": "CN=REPLACE_WITH_PARTNER_CENTER_PUBLISHER_ID",
+    "publisherDisplayName": "REPLACE_WITH_PUBLISHER_DISPLAY_NAME",
+    "applicationId": "DevToolboxX",
+    "displayName": "DevToolbox X",
+    "languages": ["en-US"]
+  },
+  "publish": null
+}
