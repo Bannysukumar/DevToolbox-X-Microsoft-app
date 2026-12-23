@@ -13,6 +13,7 @@ export type ToolCategoryId =
   | 'system'
   | 'generators'
   | 'internet'
+  | 'pdf'
 
 export interface ToolDefinition {
   id: string
@@ -197,4 +198,7 @@ export interface ElectronAPI {
   onOnlineStatusChange: (callback: (online: boolean) => void) => () => void
   clipboardWrite: (text: string) => Promise<void>
   clipboardRead: () => Promise<string>
+  htmlToPdf: (html: string) => Promise<{ base64: string; error?: string }>
+  detectPdfEngines: () => Promise<{ name: string; available: boolean; detail: string }[]>
+  runPdfEngine: (payload: { action: string; base64: string; password?: string; filename?: string; target?: string }) => Promise<{ base64?: string; text?: string; name?: string; error?: string }>
 }

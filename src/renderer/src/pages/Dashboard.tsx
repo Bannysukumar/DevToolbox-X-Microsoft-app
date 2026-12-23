@@ -30,7 +30,7 @@ export function Dashboard({ onOpenTool }: DashboardProps) {
   const favoriteTools = TOOLS.filter((t) => favorites.includes(t.id))
   const recent = recentTools.map((id) => TOOLS.find((t) => t.id === id)).filter(Boolean)
   const quickAccess = TOOLS.filter((t) =>
-    ['json-formatter', 'api-tester', 'jwt-decoder', 'hash-generator', 'regex-tester', 'eth-address'].includes(t.id)
+    ['json-formatter', 'api-tester', 'jwt-decoder', 'hash-generator', 'pdf-merge', 'pdf-compress'].includes(t.id)
   )
 
   const searchResults = useMemo(() => {

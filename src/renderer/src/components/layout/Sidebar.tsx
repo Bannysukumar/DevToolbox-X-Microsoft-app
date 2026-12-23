@@ -1,6 +1,7 @@
 import {
   LayoutDashboard,
   Wrench,
+  FileText,
   Star,
   Clock,
   History,
@@ -18,6 +19,7 @@ import { APP_NAME } from '@shared/constants/tools'
 const NAV = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'all-tools', label: 'All Tools', icon: Wrench },
+  { id: 'pdf-tools', label: 'PDF Tools', icon: FileText },
   { id: 'favorites', label: 'Favorites', icon: Star },
   { id: 'recent', label: 'Recent Tools', icon: Clock },
   { id: 'history', label: 'History', icon: History },

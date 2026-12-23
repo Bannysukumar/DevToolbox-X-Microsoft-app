@@ -61,6 +61,7 @@ export function CommandPalette({ onOpenTool, onNavigate }: CommandPaletteProps) 
             {[
               ['dashboard', 'Go to Dashboard'],
               ['all-tools', 'Browse All Tools'],
+              ['pdf-tools', 'Open PDF Tools'],
               ['settings', 'Open Settings'],
               ['favorites', 'Open Favorites']
             ].map(([id, label]) => (

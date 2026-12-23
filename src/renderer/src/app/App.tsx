@@ -7,6 +7,7 @@ import { ToastViewport } from '@/components/ui/Toast'
 import { applyTheme, useAppStore } from '@/stores/appStore'
 import { Dashboard } from '@/pages/Dashboard'
 import { AllTools } from '@/pages/AllTools'
+import { PdfHub } from '@/pages/PdfHub'
 import { AboutPage, CollectionsPage, HistoryPage, SettingsPage } from '@/pages/Settings'
 import { TOOL_COMPONENTS } from '@/modules/registry'
 
@@ -99,6 +100,7 @@ export default function App() {
             <>
               {activeNav === 'dashboard' && <Dashboard onOpenTool={handleOpenTool} />}
               {activeNav === 'all-tools' && <AllTools onOpenTool={handleOpenTool} />}
+              {activeNav === 'pdf-tools' && <PdfHub onOpenTool={handleOpenTool} />}
               {activeNav === 'favorites' && <AllTools onOpenTool={handleOpenTool} filter="favorites" />}
               {activeNav === 'recent' && <AllTools onOpenTool={handleOpenTool} filter="recent" />}
               {activeNav === 'history' && <HistoryPage />}

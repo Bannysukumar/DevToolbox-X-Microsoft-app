@@ -1,0 +1,2 @@
+heic-decode is licensed under the ISC license.
+https://github.com/catdad-experiments/heic-decode

@@ -34,7 +34,10 @@ const api: ElectronAPI = {
     return () => ipcRenderer.removeListener('app:onlineStatus', listener)
   },
   clipboardWrite: (text) => ipcRenderer.invoke('clipboard:write', text),
-  clipboardRead: () => ipcRenderer.invoke('clipboard:read')
+  clipboardRead: () => ipcRenderer.invoke('clipboard:read'),
+  htmlToPdf: (html) => ipcRenderer.invoke('pdf:htmlToPdf', html),
+  detectPdfEngines: () => ipcRenderer.invoke('pdf:detectEngines'),
+  runPdfEngine: (payload) => ipcRenderer.invoke('pdf:runEngine', payload)
 }
 
 contextBridge.exposeInMainWorld('electronAPI', api)

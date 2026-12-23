@@ -24,7 +24,7 @@ function applySessionSecurity(): void {
   const ses = session.defaultSession
 
   ses.setPermissionRequestHandler((_wc, permission, callback) => {
-    const allowed = new Set(['clipboard-read', 'clipboard-sanitized-write'])
+    const allowed = new Set(['clipboard-read', 'clipboard-sanitized-write', 'media'])
     callback(allowed.has(permission))
   })
 
@@ -33,7 +33,7 @@ function applySessionSecurity(): void {
     ses.webRequest.onHeadersReceived((details, callback) => {
       const headers = { ...details.responseHeaders }
       headers['Content-Security-Policy'] = [
-        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https: wss:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https: wss:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
       ]
       callback({ responseHeaders: headers })
     })

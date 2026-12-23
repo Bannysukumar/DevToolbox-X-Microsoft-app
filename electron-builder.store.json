@@ -13,6 +13,12 @@
     "dist-electron/**/*",
     "package.json"
   ],
+  "extraResources": [
+    {
+      "from": "resources/pdf-engines",
+      "to": "pdf-engines"
+    }
+  ],
   "asar": true,
   "win": {
     "target": [
