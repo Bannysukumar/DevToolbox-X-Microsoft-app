@@ -176,6 +176,9 @@ export interface ElectronAPI {
   getSystemInfo: () => Promise<SystemInfo>
   httpRequest: (payload: HttpRequestPayload) => Promise<HttpResponsePayload>
   dnsLookup: (hostname: string) => Promise<DnsLookupResult>
+  pingHost: (hostname: string) => Promise<{ output: string; error?: string }>
+  tracerouteHost: (hostname: string) => Promise<{ output: string; error?: string }>
+  readHostsFile: () => Promise<{ content: string; error?: string }>
   getPublicIp: () => Promise<{ ip: string; error?: string }>
   inspectSsl: (hostname: string, port?: number) => Promise<Record<string, unknown>>
   getEnvVars: () => Promise<Record<string, string>>

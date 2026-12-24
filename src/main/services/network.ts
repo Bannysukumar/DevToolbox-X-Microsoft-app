@@ -86,6 +86,13 @@ export async function lookupDns(hostname: string): Promise<DnsLookupResult> {
     return { hostname: cleaned, addresses }
   } catch (error) {
     try {
+      const lookedUp = await dns.lookup(cleaned, { all: true })
+      const addresses = lookedUp.map((item) => item.address)
+      if (addresses.length) return { hostname: cleaned, addresses }
+    } catch {
+      // Fall through to IPv6 and the original resolver error.
+    }
+    try {
       const addresses = await dns.resolve6(cleaned)
       return { hostname: cleaned, addresses }
     } catch {

@@ -101,6 +101,39 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
     }
   })
 
+  ipcMain.handle('network:pingHost', async (_e, hostname: string) => {
+    try {
+      const host = assertHostname(hostname)
+      const execFileAsync = promisify(execFile)
+      const result = await execFileAsync('ping', ['-n', '2', '-w', '2000', host], { windowsHide: true, timeout: 10000 })
+      return { output: `${result.stdout}\n${result.stderr}`.trim() }
+    } catch (error) {
+      const failed = error as { stdout?: string; stderr?: string; message?: string }
+      return { output: `${failed.stdout ?? ''}\n${failed.stderr ?? ''}`.trim(), error: failed.message || 'Ping failed' }
+    }
+  })
+
+  ipcMain.handle('network:tracerouteHost', async (_e, hostname: string) => {
+    try {
+      const host = assertHostname(hostname)
+      const execFileAsync = promisify(execFile)
+      const result = await execFileAsync('tracert', ['-d', '-h', '6', '-w', '800', host], { windowsHide: true, timeout: 20000 })
+      return { output: `${result.stdout}\n${result.stderr}`.trim() }
+    } catch (error) {
+      const failed = error as { stdout?: string; stderr?: string; message?: string }
+      return { output: `${failed.stdout ?? ''}\n${failed.stderr ?? ''}`.trim(), error: failed.message || 'Traceroute failed' }
+    }
+  })
+
+  ipcMain.handle('system:readHostsFile', async () => {
+    try {
+      const content = await fs.readFile('C:\\Windows\\System32\\drivers\\etc\\hosts', 'utf8')
+      return { content }
+    } catch (error) {
+      return { content: '', error: error instanceof Error ? error.message : 'Hosts file unavailable' }
+    }
+  })
+
   ipcMain.handle('network:getPublicIp', () => getPublicIp())
 
   ipcMain.handle('network:inspectSsl', (_e, hostname: string, port?: number) => {

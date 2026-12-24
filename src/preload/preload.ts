@@ -7,6 +7,9 @@ const api: ElectronAPI = {
   getSystemInfo: () => ipcRenderer.invoke('system:getInfo'),
   httpRequest: (payload: HttpRequestPayload) => ipcRenderer.invoke('network:httpRequest', payload),
   dnsLookup: (hostname: string) => ipcRenderer.invoke('network:dnsLookup', hostname),
+  pingHost: (hostname: string) => ipcRenderer.invoke('network:pingHost', hostname),
+  tracerouteHost: (hostname: string) => ipcRenderer.invoke('network:tracerouteHost', hostname),
+  readHostsFile: () => ipcRenderer.invoke('system:readHostsFile'),
   getPublicIp: () => ipcRenderer.invoke('network:getPublicIp'),
   inspectSsl: (hostname: string, port?: number) =>
     ipcRenderer.invoke('network:inspectSsl', hostname, port),

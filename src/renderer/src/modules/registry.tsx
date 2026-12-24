@@ -98,6 +98,43 @@ const SiteStatusTool = lazy(() => import('./internet/InternetTools').then((m) =>
 const PackageInfoTool = lazy(() => import('./internet/InternetTools').then((m) => ({ default: m.PackageInfoTool })))
 const GithubMetaTool = lazy(() => import('./internet/InternetTools').then((m) => ({ default: m.GithubMetaTool })))
 const PdfWorkbench = lazy(() => import('./pdf/PdfWorkbench').then((m) => ({ default: m.PdfWorkbench })))
+const JsonPathTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.JsonPathTool })))
+const JsonSchemaTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.JsonSchemaTool })))
+const JsonataTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.JsonataTool })))
+const JsonFlattenTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.JsonFlattenTool })))
+const XmlToJsonTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.XmlToJsonTool })))
+const CsvSelectTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.CsvSelectTool })))
+const BcryptTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.BcryptTool })))
+const AesCipherTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.AesCipherTool })))
+const JwtEncoderTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.JwtEncoderTool })))
+const Base32Tool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.Base32Tool })))
+const PrettierTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.PrettierTool })))
+const LineToolsTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.LineToolsTool })))
+const SlugifyTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.SlugifyTool })))
+const UnixTimestampTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.UnixTimestampTool })))
+const CronParserTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.CronParserTool })))
+const HexTextTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.HexTextTool })))
+const SecretScanTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.SecretScanTool })))
+const SvgMinifyTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.SvgMinifyTool })))
+const PingTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.PingTool })))
+const HostsViewerTool = lazy(() => import('./extra/ExtraTools').then((m) => ({ default: m.HostsViewerTool })))
+const YamlPathTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.YamlPathTool })))
+const JsonYamlTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.JsonYamlTool })))
+const CsvYamlTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.CsvYamlTool })))
+const ZodSchemaTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.ZodSchemaTool })))
+const CsvMarkdownTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.CsvMarkdownTool })))
+const XmlMinifyTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.XmlMinifyTool })))
+const JwtVerifyTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.JwtVerifyTool })))
+const Argon2Tool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.Argon2Tool })))
+const Pbkdf2Tool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.Pbkdf2Tool })))
+const CidrTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.CidrTool })))
+const MorseTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.MorseTool })))
+const HtmlTextTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.HtmlTextTool })))
+const Base64UrlTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.Base64UrlTool })))
+const PunycodeTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.PunycodeTool })))
+const TracerouteTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.TracerouteTool })))
+const ImageBase64Tool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.ImageBase64Tool })))
+const ZipListTool = lazy(() => import('./extra/MoreTools').then((m) => ({ default: m.ZipListTool })))
 
 export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'json-formatter': JsonFormatterTool,
@@ -108,6 +145,18 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'xml-formatter': XmlFormatterTool,
   'yaml-formatter': YamlFormatterTool,
   'json-diff': JsonDiffTool,
+  'json-path': JsonPathTool,
+  'json-schema': JsonSchemaTool,
+  jsonata: JsonataTool,
+  'json-flatten': JsonFlattenTool,
+  'xml-to-json': XmlToJsonTool,
+  'csv-select': CsvSelectTool,
+  'yaml-path': YamlPathTool,
+  'json-yaml': JsonYamlTool,
+  'csv-yaml': CsvYamlTool,
+  'zod-schema': ZodSchemaTool,
+  'csv-markdown': CsvMarkdownTool,
+  'xml-minify': XmlMinifyTool,
   base64: Base64Tool,
   'url-encode': UrlEncodeTool,
   'html-entities': HtmlEntitiesTool,
@@ -115,12 +164,24 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'number-converter': NumberConverterTool,
   'jwt-decoder': JwtDecoderTool,
   'utf8-inspector': Utf8InspectorTool,
+  base32: Base32Tool,
+  'hex-text': HexTextTool,
+  'jwt-encoder': JwtEncoderTool,
+  'jwt-verify': JwtVerifyTool,
+  base64url: Base64UrlTool,
+  'morse-code': MorseTool,
+  'html-to-text': HtmlTextTool,
   'hash-generator': HashGeneratorTool,
   'hmac-generator': HmacTool,
   'password-generator': PasswordGeneratorTool,
   'uuid-generator': UuidTool,
   'password-strength': PasswordStrengthTool,
   'pem-inspector': PemInspectorTool,
+  bcrypt: BcryptTool,
+  'aes-cipher': AesCipherTool,
+  'secret-scan': SecretScanTool,
+  argon2: Argon2Tool,
+  pbkdf2: Pbkdf2Tool,
   'text-diff': TextDiffTool,
   'word-counter': WordCounterTool,
   'case-converter': CaseConverterTool,
@@ -129,6 +190,11 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'markdown-preview': MarkdownTool,
   'lorem-ipsum': LoremTool,
   'code-formatter': CodeFormatterTool,
+  'prettier-format': PrettierTool,
+  'line-tools': LineToolsTool,
+  slugify: SlugifyTool,
+  'unix-timestamp': UnixTimestampTool,
+  'cron-parser': CronParserTool,
   'api-tester': ApiTesterTool,
   'header-analyzer': HeaderAnalyzerTool,
   'url-inspector': UrlInspectorTool,
@@ -140,6 +206,10 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'websocket-client': WebSocketClientTool,
   'curl-generator': CurlGeneratorTool,
   'ua-parser': UserAgentParserTool,
+  'ping-host': PingTool,
+  traceroute: TracerouteTool,
+  'cidr-calc': CidrTool,
+  punycode: PunycodeTool,
   'sql-formatter': SqlFormatterTool,
   'sql-builder': SqlBuilderTool,
   'sql-reference': SqlReferenceTool,
@@ -166,6 +236,8 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   flexbox: FlexboxPlayground,
   'grid-playground': GridPlayground,
   'qr-generator': QrGeneratorTool,
+  'svg-minify': SvgMinifyTool,
+  'image-base64': ImageBase64Tool,
   'meta-tags': MetaTagsTool,
   'robots-sitemap': RobotsSitemapTool,
   'web-minifier': WebMinifierTool,
@@ -178,6 +250,8 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'file-hash': FileHashTool,
   'size-converter': SizeConverterTool,
   'clipboard-history': ClipboardHistoryTool,
+  'hosts-viewer': HostsViewerTool,
+  'zip-list': ZipListTool,
   'uuid-gen': UuidGenTool,
   'fake-json': FakeJsonTool,
   boilerplate: BoilerplateTool,

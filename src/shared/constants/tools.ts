@@ -26,6 +26,18 @@ export const TOOLS: ToolDefinition[] = [
   { id: 'xml-formatter', name: 'XML Formatter', description: 'Format and validate XML', category: 'json', keywords: ['xml', 'format'] },
   { id: 'yaml-formatter', name: 'YAML Formatter', description: 'Format YAML and convert to/from JSON', category: 'json', keywords: ['yaml', 'yml', 'json'] },
   { id: 'json-diff', name: 'JSON Diff', description: 'Compare two JSON documents', category: 'json', keywords: ['json', 'diff', 'compare'] },
+  { id: 'json-path', name: 'JSON Path Query', description: 'Read a value from JSON with a dotted path', category: 'json', keywords: ['json', 'path', 'jq', 'query'] },
+  { id: 'json-schema', name: 'JSON Schema Validator', description: 'Validate JSON against a JSON Schema', category: 'json', keywords: ['json', 'schema', 'ajv'] },
+  { id: 'jsonata', name: 'JSONata Transform', description: 'Transform JSON with a JSONata expression', category: 'json', keywords: ['json', 'jsonata', 'transform'] },
+  { id: 'json-flatten', name: 'JSON Flatten', description: 'Flatten nested JSON into dotted keys', category: 'json', keywords: ['json', 'flatten'] },
+  { id: 'xml-to-json', name: 'XML to JSON', description: 'Convert XML into JSON', category: 'json', keywords: ['xml', 'json', 'convert'] },
+  { id: 'csv-select', name: 'CSV Column Selector', description: 'Keep selected CSV columns', category: 'json', keywords: ['csv', 'columns', 'miller'] },
+  { id: 'yaml-path', name: 'YAML Path Query', description: 'Read a value from YAML with a dotted path', category: 'json', keywords: ['yaml', 'yq', 'path'] },
+  { id: 'json-yaml', name: 'JSON YAML Converter', description: 'Convert between JSON and YAML', category: 'json', keywords: ['json', 'yaml', 'convert'] },
+  { id: 'csv-yaml', name: 'CSV to YAML', description: 'Convert CSV rows into YAML', category: 'json', keywords: ['csv', 'yaml'] },
+  { id: 'zod-schema', name: 'Zod Schema Validator', description: 'Validate JSON fields with a Zod schema', category: 'json', keywords: ['zod', 'schema', 'validate'] },
+  { id: 'csv-markdown', name: 'CSV to Markdown', description: 'Convert a CSV table into Markdown', category: 'json', keywords: ['csv', 'markdown', 'table'] },
+  { id: 'xml-minify', name: 'XML Minifier', description: 'Remove extra whitespace from XML', category: 'json', keywords: ['xml', 'minify'] },
 
   // API & Network
   { id: 'api-tester', name: 'API Tester', description: 'Send HTTP requests and inspect responses', category: 'api', keywords: ['http', 'api', 'rest', 'postman'], requiresInternet: true },
@@ -39,6 +51,10 @@ export const TOOLS: ToolDefinition[] = [
   { id: 'websocket-client', name: 'WebSocket Client', description: 'Connect and exchange WebSocket messages', category: 'api', keywords: ['websocket', 'ws'], requiresInternet: true },
   { id: 'curl-generator', name: 'cURL Generator', description: 'Generate cURL commands from requests', category: 'api', keywords: ['curl', 'cli'] },
   { id: 'ua-parser', name: 'User-Agent Parser', description: 'Parse User-Agent strings', category: 'api', keywords: ['user-agent', 'ua'] },
+  { id: 'ping-host', name: 'Ping Host', description: 'Ping one hostname and show the reply', category: 'api', keywords: ['ping', 'network', 'latency'], requiresInternet: true },
+  { id: 'traceroute', name: 'Traceroute', description: 'Trace the route to one hostname', category: 'api', keywords: ['traceroute', 'tracert', 'route'], requiresInternet: true },
+  { id: 'cidr-calc', name: 'CIDR Calculator', description: 'Calculate network details for an IPv4 CIDR', category: 'api', keywords: ['cidr', 'subnet', 'network'] },
+  { id: 'punycode', name: 'Punycode Converter', description: 'Convert an international hostname to ASCII', category: 'api', keywords: ['punycode', 'idn', 'hostname'] },
 
   // Encoding
   { id: 'base64', name: 'Base64 Encoder/Decoder', description: 'Encode and decode Base64', category: 'encoding', keywords: ['base64', 'encode', 'decode'] },
@@ -48,6 +64,12 @@ export const TOOLS: ToolDefinition[] = [
   { id: 'number-converter', name: 'Number Base Converter', description: 'Hex, binary, decimal, ASCII converters', category: 'encoding', keywords: ['hex', 'binary', 'decimal', 'ascii'] },
   { id: 'jwt-decoder', name: 'JWT Decoder', description: 'Decode JWT header and payload (no signature verify)', category: 'encoding', keywords: ['jwt', 'token', 'decode'] },
   { id: 'utf8-inspector', name: 'UTF-8 Inspector', description: 'Inspect UTF-8 bytes and code points', category: 'encoding', keywords: ['utf8', 'bytes'] },
+  { id: 'base32', name: 'Base32 Encoder/Decoder', description: 'Encode and decode Base32 text', category: 'encoding', keywords: ['base32', 'encode', 'decode'] },
+  { id: 'hex-text', name: 'Text Hex Converter', description: 'Convert text to hex bytes', category: 'encoding', keywords: ['hex', 'bytes', 'text'] },
+  { id: 'jwt-encoder', name: 'JWT Encoder', description: 'Sign a JSON payload as an HS256 JWT', category: 'encoding', keywords: ['jwt', 'sign', 'hs256'] },
+  { id: 'base64url', name: 'Base64URL Encoder/Decoder', description: 'Encode and decode Base64URL text', category: 'encoding', keywords: ['base64url', 'encode', 'decode'] },
+  { id: 'morse-code', name: 'Morse Code Converter', description: 'Convert text to and from Morse code', category: 'encoding', keywords: ['morse', 'encode', 'decode'] },
+  { id: 'html-to-text', name: 'HTML to Text', description: 'Extract readable text from HTML', category: 'encoding', keywords: ['html', 'text', 'strip'] },
 
   // Security
   { id: 'hash-generator', name: 'Hash Generator', description: 'SHA-256, SHA-512, SHA-1, MD5 hashes', category: 'security', keywords: ['hash', 'sha', 'md5'] },
@@ -56,6 +78,12 @@ export const TOOLS: ToolDefinition[] = [
   { id: 'uuid-generator', name: 'UUID Generator', description: 'Generate and validate UUID v4', category: 'security', keywords: ['uuid', 'guid'] },
   { id: 'password-strength', name: 'Password Strength Analyzer', description: 'Analyze password strength locally', category: 'security', keywords: ['password', 'strength'] },
   { id: 'pem-inspector', name: 'PEM Key Inspector', description: 'Inspect PEM certificates and keys', category: 'security', keywords: ['pem', 'certificate', 'key'] },
+  { id: 'bcrypt', name: 'Bcrypt Hash', description: 'Hash and verify passwords with bcrypt', category: 'security', keywords: ['bcrypt', 'password', 'hash'] },
+  { id: 'aes-cipher', name: 'AES Cipher', description: 'Encrypt and decrypt text with a passphrase', category: 'security', keywords: ['aes', 'encrypt', 'decrypt'] },
+  { id: 'secret-scan', name: 'Secret Scanner', description: 'Scan pasted text for common secret patterns', category: 'security', keywords: ['secret', 'token', 'gitleaks'] },
+  { id: 'jwt-verify', name: 'JWT Verifier', description: 'Verify an HS256 JWT signature', category: 'security', keywords: ['jwt', 'verify', 'hs256'] },
+  { id: 'argon2', name: 'Argon2 Hash', description: 'Hash and verify passwords with Argon2id', category: 'security', keywords: ['argon2', 'password', 'hash'] },
+  { id: 'pbkdf2', name: 'PBKDF2 Deriver', description: 'Derive a PBKDF2-SHA256 key from a password', category: 'security', keywords: ['pbkdf2', 'password', 'kdf'] },
 
   // Text & Code
   { id: 'text-diff', name: 'Text Diff', description: 'Compare two text documents', category: 'text', keywords: ['diff', 'compare'] },
@@ -66,6 +94,11 @@ export const TOOLS: ToolDefinition[] = [
   { id: 'markdown-preview', name: 'Markdown Editor', description: 'Edit and preview Markdown', category: 'text', keywords: ['markdown', 'md'] },
   { id: 'lorem-ipsum', name: 'Lorem Ipsum Generator', description: 'Generate placeholder text', category: 'text', keywords: ['lorem', 'ipsum'] },
   { id: 'code-formatter', name: 'Code Formatter', description: 'Format SQL, HTML, CSS, JS, TS', category: 'text', keywords: ['format', 'prettier', 'sql', 'html'] },
+  { id: 'prettier-format', name: 'Prettier Formatter', description: 'Format JavaScript, HTML, CSS, and Markdown', category: 'text', keywords: ['prettier', 'format', 'javascript'] },
+  { id: 'line-tools', name: 'Line Tools', description: 'Sort, deduplicate, reverse, or trim lines', category: 'text', keywords: ['lines', 'sort', 'unique'] },
+  { id: 'slugify', name: 'Slug Generator', description: 'Turn text into a URL slug', category: 'text', keywords: ['slug', 'url'] },
+  { id: 'unix-timestamp', name: 'Unix Timestamp Converter', description: 'Convert Unix timestamps and dates', category: 'text', keywords: ['unix', 'timestamp', 'epoch'] },
+  { id: 'cron-parser', name: 'Cron Expression Parser', description: 'Describe a 5-field cron expression', category: 'text', keywords: ['cron', 'schedule'] },
 
   // Database
   { id: 'sql-formatter', name: 'SQL Formatter', description: 'Format and minify SQL', category: 'database', keywords: ['sql', 'format'] },
@@ -100,6 +133,8 @@ export const TOOLS: ToolDefinition[] = [
   { id: 'flexbox', name: 'Flexbox Playground', description: 'Experiment with flexbox layouts', category: 'web', keywords: ['flexbox', 'css'] },
   { id: 'grid-playground', name: 'Grid Playground', description: 'Experiment with CSS grid', category: 'web', keywords: ['grid', 'css'] },
   { id: 'qr-generator', name: 'QR Code Generator', description: 'Generate QR codes locally', category: 'web', keywords: ['qr', 'code'] },
+  { id: 'svg-minify', name: 'SVG Minifier', description: 'Remove comments and extra whitespace from SVG', category: 'web', keywords: ['svg', 'minify', 'svgo'] },
+  { id: 'image-base64', name: 'Image to Base64', description: 'Convert a local image into a Base64 data URL', category: 'web', keywords: ['image', 'base64', 'data'] },
   { id: 'meta-tags', name: 'Meta Tag Generator', description: 'Generate meta and Open Graph tags', category: 'web', keywords: ['meta', 'og', 'seo'] },
   { id: 'robots-sitemap', name: 'Robots.txt & Sitemap', description: 'Generate robots.txt and sitemap XML', category: 'web', keywords: ['robots', 'sitemap'] },
   { id: 'web-minifier', name: 'HTML/CSS/JS Minifier', description: 'Minify web assets', category: 'web', keywords: ['minify', 'html', 'css', 'js'] },
@@ -114,6 +149,8 @@ export const TOOLS: ToolDefinition[] = [
   { id: 'file-hash', name: 'File Hash Checker', description: 'Hash local files', category: 'system', keywords: ['hash', 'file', 'checksum'] },
   { id: 'size-converter', name: 'File Size Converter', description: 'Convert between byte units', category: 'system', keywords: ['bytes', 'kb', 'mb'] },
   { id: 'clipboard-history', name: 'App Clipboard History', description: 'History of copied outputs in this app', category: 'system', keywords: ['clipboard'] },
+  { id: 'hosts-viewer', name: 'Hosts File Viewer', description: 'Read the local Windows hosts file', category: 'system', keywords: ['hosts', 'dns', 'windows'] },
+  { id: 'zip-list', name: 'ZIP Archive Lister', description: 'List files inside a local ZIP archive', category: 'system', keywords: ['zip', 'archive', '7zip'] },
 
   // Generators
   { id: 'uuid-gen', name: 'UUID Generator', description: 'Bulk UUID generation', category: 'generators', keywords: ['uuid'] },
@@ -277,5 +314,5 @@ export const TOOLS: ToolDefinition[] = [
   { id: 'pdf-outline-fonts', name: 'Outline Fonts', description: 'Rebuild pages so text is stored as page images', category: 'pdf', keywords: ['pdf', 'fonts', 'outline'] }
 ]
 
-export const APP_VERSION = '1.0.2'
+export const APP_VERSION = '1.0.3'
 export const APP_NAME = 'DevToolbox X'
