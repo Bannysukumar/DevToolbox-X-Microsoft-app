@@ -317,5 +317,20 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'mobi-to-pdf': PdfWorkbench,
   'wpd-to-pdf': PdfWorkbench,
   'wps-to-pdf': PdfWorkbench,
-  'pdf-deskew': PdfWorkbench
+  'pdf-deskew': PdfWorkbench,
+  'pdf-annotate': PdfWorkbench,
+  'pdf-filter-text': PdfWorkbench,
+  'pdf-filter-rotation': PdfWorkbench,
+  'pdf-filter-size': PdfWorkbench,
+  'pdf-auto-redact': PdfWorkbench,
+  'pdf-split-bookmarks': PdfWorkbench,
+  'pdf-to-xml': PdfWorkbench,
+  'pdf-check-signature': PdfWorkbench,
+  'pdf-remove-signature': PdfWorkbench,
+  'pdf-remove-restrictions': PdfWorkbench,
+  'pdf-fix-size': PdfWorkbench,
+  'pdf-rotate-custom': PdfWorkbench,
+  'pdf-form-creator': PdfWorkbench,
+  'pdf-edit-attachments': PdfWorkbench,
+  'pdf-outline-fonts': PdfWorkbench
 }

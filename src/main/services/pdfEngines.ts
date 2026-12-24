@@ -15,6 +15,7 @@ export type PdfEngineAction =
   | 'qpdf-check'
   | 'qpdf-json'
   | 'qpdf-decompress'
+  | 'qpdf-decrypt'
   | 'pdfcpu-validate'
   | 'pdfcpu-optimize'
   | 'native-convert'
@@ -163,6 +164,11 @@ export async function runPdfEngine(
         : ['--stream-data=uncompress', '--decode-level=generalized', inputPath, outputPath]
       await execFileAsync(enginePath('qpdf'), args, { timeout: 60000, windowsHide: true })
       return { bytes: await fs.readFile(outputPath), name: 'decompressed.pdf' }
+    }
+    if (action === 'qpdf-decrypt') {
+      const args = password ? [`--password=${password}`, '--decrypt', inputPath, outputPath] : ['--decrypt', inputPath, outputPath]
+      await execFileAsync(enginePath('qpdf'), args, { timeout: 60000, windowsHide: true })
+      return { bytes: await fs.readFile(outputPath), name: 'decrypted.pdf' }
     }
     if (action === 'pdfcpu-validate') {
       const { stdout, stderr } = await execFileAsync(enginePath('pdfcpu'), ['validate', inputPath], { timeout: 60000, windowsHide: true })

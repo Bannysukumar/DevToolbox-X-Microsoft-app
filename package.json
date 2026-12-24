@@ -1,7 +1,7 @@
 {
   "name": "devtoolbox-x",
   "productName": "DevToolbox X",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "DevToolbox X by Bannysukumar — offline-first Windows developer toolbox (JSON, JWT, API tester, Base64, hashing, SQL, Git, Ethereum). Microsoft Store app 9MZHQ9ND0RL7.",
   "main": "dist-electron/main/main.js",
   "author": "Bannysukumar",
@@ -62,6 +62,7 @@
     "diff": "^7.0.0",
     "docx": "^9.19.0",
     "ethers": "^6.13.4",
+    "fabric": "^7.4.0",
     "framer-motion": "^11.15.0",
     "heic-decode": "^2.1.0",
     "js-yaml": "^4.1.0",
@@ -78,6 +79,7 @@
     "react-router-dom": "^7.1.1",
     "recharts": "^2.15.0",
     "sql-formatter": "^15.4.9",
+    "sql.js": "^1.17.0",
     "tailwind-merge": "^2.6.0",
     "tesseract.js": "^7.0.0",
     "utif": "^3.1.0",
@@ -128,6 +130,10 @@
       {
         "from": "resources/pdf-engines",
         "to": "pdf-engines"
+      },
+      {
+        "from": "resources/sql",
+        "to": "sql"
       }
     ],
     "asar": true,

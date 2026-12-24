@@ -272,7 +272,7 @@ export function WebhookBuilderTool() {
 }
 
 export function WebSocketClientTool() {
-  const [url, setUrl] = useState('wss://echo.websocket.events')
+  const [url, setUrl] = useState('wss://ws.postman-echo.com/raw')
   const [message, setMessage] = useState('hello')
   const [log, setLog] = useState('')
   const [socket, setSocket] = useState<WebSocket | null>(null)

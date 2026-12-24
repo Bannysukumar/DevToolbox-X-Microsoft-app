@@ -279,7 +279,7 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
   })
 
   ipcMain.handle('pdf:runEngine', async (_e, payload: { action?: string; base64?: string; password?: string; filename?: string; target?: string }) => {
-    const allowed: PdfEngineAction[] = ['qpdf-linearize', 'qpdf-check', 'qpdf-json', 'qpdf-decompress', 'pdfcpu-validate', 'pdfcpu-optimize', 'native-convert', 'tesseract-ocr', 'tesseract-pdf', 'heic-png']
+    const allowed: PdfEngineAction[] = ['qpdf-linearize', 'qpdf-check', 'qpdf-json', 'qpdf-decompress', 'qpdf-decrypt', 'pdfcpu-validate', 'pdfcpu-optimize', 'native-convert', 'tesseract-ocr', 'tesseract-pdf', 'heic-png']
     if (!payload || !allowed.includes(payload.action as PdfEngineAction)) {
       return { error: 'Unsupported engine action' }
     }

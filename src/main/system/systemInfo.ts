@@ -141,19 +141,20 @@ export async function getDiskSpace(): Promise<{ drive: string; free: number; tot
   if (process.platform !== 'win32') return []
   try {
     const { stdout } = await execFileAsync(
-      'wmic',
-      ['logicaldisk', 'get', 'Caption,FreeSpace,Size', '/FORMAT:CSV'],
-      { windowsHide: true, timeout: 10000 }
+      'powershell.exe',
+      ['-NoProfile', '-Command', 'Get-CimInstance Win32_LogicalDisk | Select-Object DeviceID,FreeSpace,Size | ConvertTo-Json -Compress'],
+      { windowsHide: true, timeout: 15000 }
     )
-    const lines = stdout.trim().split(/\r?\n/).slice(1)
-    return lines
-      .map((line) => {
-        const parts = line.split(',')
-        if (parts.length < 4) return null
-        const drive = parts[1]
-        const free = Number(parts[2])
-        const total = Number(parts[3])
-        if (!drive || !Number.isFinite(free) || !Number.isFinite(total)) return null
+    const parsed = JSON.parse(stdout.trim() || '[]') as
+      | { DeviceID?: string; FreeSpace?: number; Size?: number }
+      | { DeviceID?: string; FreeSpace?: number; Size?: number }[]
+    const rows = Array.isArray(parsed) ? parsed : [parsed]
+    return rows
+      .map((row) => {
+        const drive = String(row.DeviceID || '')
+        const free = Number(row.FreeSpace)
+        const total = Number(row.Size)
+        if (!drive || !Number.isFinite(free) || !Number.isFinite(total) || total <= 0) return null
         return { drive, free, total }
       })
       .filter((v): v is { drive: string; free: number; total: number } => Boolean(v))

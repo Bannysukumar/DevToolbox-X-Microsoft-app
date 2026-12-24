@@ -7,6 +7,7 @@ import { toast } from '@/components/ui/Toast'
 import { useAppStore } from '@/stores/appStore'
 import { runPdfTool, type PdfInputFile, type PdfJobOptions, type PdfJobResult } from '@/utils/pdfEngine'
 import { downloadBlob } from '@/utils/pdfPages'
+import { PdfAnnotator, type PdfAnnotatorHandle } from './PdfAnnotator'
 
 const ACCEPT: Record<string, string> = {
   'word-to-pdf': '.doc,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -60,6 +61,7 @@ export function PdfWorkbench() {
   const [result, setResult] = useState<PdfJobResult | null>(null)
   const [scans, setScans] = useState<PdfInputFile[]>([])
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const annotatorRef = useRef<PdfAnnotatorHandle>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const drawing = useRef(false)
 
@@ -126,6 +128,7 @@ export function PdfWorkbench() {
     try {
       const output = await runPdfTool(toolId, files, options, {
         signaturePng: toolId === 'pdf-sign' ? await signaturePng() : undefined,
+        annotationPng: toolId === 'pdf-annotate' ? await annotatorRef.current?.exportPng() : undefined,
         scans
       })
       setResult(output)
@@ -146,26 +149,28 @@ export function PdfWorkbench() {
 
   const optionFields = useMemo(() => {
     const fields: { key: keyof PdfJobOptions; label: string; placeholder?: string; area?: boolean }[] = []
-    if (['pdf-split', 'pdf-rotate', 'pdf-organize', 'pdf-extract-pages', 'pdf-remove-pages', 'pdf-duplicate'].includes(toolId)) {
+    if (['pdf-split', 'pdf-rotate', 'pdf-organize', 'pdf-extract-pages', 'pdf-remove-pages', 'pdf-duplicate', 'pdf-filter-rotation', 'pdf-rotate-custom'].includes(toolId)) {
       fields.push({ key: 'pages', label: 'Pages', placeholder: 'e.g. 1-3,5 or leave blank for all' })
     }
     if (toolId === 'pdf-split') fields.push({ key: 'order', label: 'Mode', placeholder: 'extract or separate' })
     if (toolId === 'pdf-organize') fields.push({ key: 'order', label: 'Page order', placeholder: '3,1,2,4' })
-    if (toolId === 'pdf-rotate') fields.push({ key: 'rotate', label: 'Degrees', placeholder: '90' })
+    if (toolId === 'pdf-rotate' || toolId === 'pdf-filter-rotation' || toolId === 'pdf-rotate-custom') {
+      fields.push({ key: 'rotate', label: 'Degrees', placeholder: toolId === 'pdf-filter-rotation' ? '0' : '90' })
+    }
     if (toolId === 'pdf-compress') fields.push({ key: 'quality', label: 'JPEG quality', placeholder: '0.62' })
     if (toolId === 'pdf-crop') fields.push({ key: 'margins', label: 'Margin (pt)', placeholder: '36' })
-    if (['pdf-unlock', 'pdf-protect', 'pdf-merge', 'pdf-split'].includes(toolId)) {
+    if (['pdf-unlock', 'pdf-protect', 'pdf-merge', 'pdf-split', 'pdf-remove-restrictions'].includes(toolId)) {
       fields.push({ key: 'password', label: 'Current password', placeholder: 'If the PDF is locked' })
     }
     if (toolId === 'pdf-protect') fields.push({ key: 'newPassword', label: 'New password' })
-    if (['pdf-watermark', 'pdf-edit', 'pdf-header-footer', 'pdf-stamp', 'pdf-bates', 'pdf-metadata', 'text-to-pdf', 'markdown-to-pdf'].includes(toolId)) {
+    if (['pdf-watermark', 'pdf-edit', 'pdf-header-footer', 'pdf-stamp', 'pdf-bates', 'pdf-metadata', 'text-to-pdf', 'markdown-to-pdf', 'pdf-filter-text', 'pdf-auto-redact', 'pdf-form-creator', 'pdf-edit-attachments'].includes(toolId)) {
       fields.push({ key: 'text', label: 'Text' })
     }
     if (toolId === 'pdf-header-footer' || toolId === 'pdf-metadata') {
       fields.push({ key: 'fields', label: toolId === 'pdf-metadata' ? 'Metadata lines' : 'Footer', placeholder: toolId === 'pdf-metadata' ? 'author=Name' : 'Page footer', area: toolId === 'pdf-metadata' })
     }
-    if (toolId === 'pdf-nup' || toolId === 'pdf-resize' || toolId === 'pdf-stamp' || toolId === 'pdf-add-image') {
-      fields.push({ key: 'size', label: toolId === 'pdf-resize' ? 'Page size' : 'Size', placeholder: toolId === 'pdf-nup' ? '2 or 4' : toolId === 'pdf-resize' ? 'a4' : '28' })
+    if (toolId === 'pdf-nup' || toolId === 'pdf-resize' || toolId === 'pdf-stamp' || toolId === 'pdf-add-image' || toolId === 'pdf-fix-size') {
+      fields.push({ key: 'size', label: toolId === 'pdf-resize' || toolId === 'pdf-fix-size' ? 'Page size' : 'Size', placeholder: toolId === 'pdf-nup' ? '2 or 4' : toolId === 'pdf-resize' || toolId === 'pdf-fix-size' ? 'a4' : '28' })
     }
     if (toolId === 'pdf-overlay') fields.push({ key: 'opacity', label: 'Opacity', placeholder: '0.45' })
     if (['markdown-to-pdf', 'csv-to-pdf', 'json-to-pdf', 'text-to-pdf'].includes(toolId)) {
@@ -175,7 +180,7 @@ export function PdfWorkbench() {
       fields.push({ key: 'opacity', label: 'Opacity', placeholder: '0.18' })
       fields.push({ key: 'size', label: 'Font size', placeholder: '48' })
     }
-    if (['pdf-edit', 'pdf-sign', 'pdf-redact', 'pdf-stamp', 'pdf-add-image'].includes(toolId)) {
+    if (['pdf-edit', 'pdf-sign', 'pdf-redact', 'pdf-stamp', 'pdf-add-image', 'pdf-annotate', 'pdf-form-creator'].includes(toolId)) {
       fields.push({ key: 'page', label: 'Page', placeholder: '1' })
       fields.push({ key: 'x', label: 'X', placeholder: '72' })
       fields.push({ key: 'y', label: 'Y', placeholder: '72' })
@@ -270,6 +275,10 @@ export function PdfWorkbench() {
               </label>
             ))}
           </div>
+
+          {toolId === 'pdf-annotate' && (
+            <PdfAnnotator ref={annotatorRef} pdfBytes={files[0]?.bytes} password={options.password} page={options.page} />
+          )}
 
           {toolId === 'pdf-sign' && (
             <div className="space-y-2">

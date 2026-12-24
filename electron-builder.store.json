@@ -17,6 +17,10 @@
     {
       "from": "resources/pdf-engines",
       "to": "pdf-engines"
+    },
+    {
+      "from": "resources/sql",
+      "to": "sql"
     }
   ],
   "asar": true,

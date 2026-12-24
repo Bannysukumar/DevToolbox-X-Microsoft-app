@@ -13,7 +13,7 @@ export default defineConfig({
           build: {
             outDir: path.join(__dirname, 'dist-electron/main'),
             rollupOptions: {
-              external: ['better-sqlite3', 'electron']
+              external: ['better-sqlite3', 'sql.js', 'electron']
             }
           }
         }

@@ -1,5 +1,47 @@
+import { app } from 'electron'
+import fs from 'fs'
+import path from 'path'
+import { createRequire } from 'module'
 import type { SqliteQueryPayload, SqliteQueryResult } from '../../shared/types'
 import { isSafeSqlReadOnly } from '../../shared/validators/ipc'
+
+type SqlJsStatic = {
+  Database: new (data?: Uint8Array) => {
+    exec: (sql: string) => { columns: string[]; values: unknown[][] }[]
+    run: (sql: string) => void
+    export: () => Uint8Array
+    close: () => void
+  }
+}
+
+function wasmPath(): string {
+  const candidates = [
+    path.join(process.resourcesPath, 'sql', 'sql-wasm.wasm'),
+    path.join(app.getAppPath(), 'resources', 'sql', 'sql-wasm.wasm'),
+    path.join(process.cwd(), 'resources', 'sql', 'sql-wasm.wasm'),
+    path.join(process.cwd(), 'node_modules', 'sql.js', 'dist', 'sql-wasm.wasm')
+  ]
+  const found = candidates.find((candidate) => fs.existsSync(candidate))
+  if (!found) throw new Error('SQLite engine file is missing')
+  return found
+}
+
+async function openDatabase(dbPath: string) {
+  const require = createRequire(import.meta.url)
+  const initSqlJs = require('sql.js') as (config?: { locateFile?: (file: string) => string }) => Promise<SqlJsStatic>
+  const SQL = await initSqlJs({ locateFile: () => wasmPath() })
+  if (!fs.existsSync(dbPath)) throw new Error('Database file not found')
+  return new SQL.Database(fs.readFileSync(dbPath))
+}
+
+function rowsFromExec(result: { columns: string[]; values: unknown[][] }[]): { columns: string[]; rows: Record<string, unknown>[] } {
+  const first = result[0]
+  if (!first) return { columns: [], rows: [] }
+  return {
+    columns: first.columns,
+    rows: first.values.map((value) => Object.fromEntries(first.columns.map((column, index) => [column, value[index]])))
+  }
+}
 
 export async function querySqlite(payload: SqliteQueryPayload): Promise<SqliteQueryResult> {
   if (!payload?.dbPath || !payload?.sql) {
@@ -15,27 +57,14 @@ export async function querySqlite(payload: SqliteQueryPayload): Promise<SqliteQu
   }
 
   try {
-    // Optional native dependency — install/rebuild better-sqlite3 for full SQLite support
-    const mod = await import('better-sqlite3').catch(() => null)
-    if (!mod?.default) {
-      return {
-        columns: [],
-        rows: [],
-        error:
-          'SQLite viewer requires the optional better-sqlite3 native module. Run: npm i better-sqlite3 && npx electron-rebuild -f -w better-sqlite3'
-      }
-    }
-    const Database = mod.default
-    const db = new Database(payload.dbPath, { readonly: !payload.allowWrite, fileMustExist: true })
+    const db = await openDatabase(payload.dbPath)
     try {
-      const stmt = db.prepare(payload.sql)
-      if (stmt.reader) {
-        const rows = stmt.all() as Record<string, unknown>[]
-        const columns = rows.length > 0 ? Object.keys(rows[0]) : []
-        return { columns, rows }
+      if (!payload.allowWrite) {
+        return rowsFromExec(db.exec(payload.sql))
       }
-      const info = stmt.run()
-      return { columns: [], rows: [], changes: info.changes }
+      db.run(payload.sql)
+      fs.writeFileSync(payload.dbPath, Buffer.from(db.export()))
+      return { columns: [], rows: [], changes: 0 }
     } finally {
       db.close()
     }
@@ -51,21 +80,12 @@ export async function querySqlite(payload: SqliteQueryPayload): Promise<SqliteQu
 export async function listSqliteTables(dbPath: string): Promise<{ tables: string[]; error?: string }> {
   if (!dbPath) return { tables: [], error: 'Database path is required' }
   try {
-    const mod = await import('better-sqlite3').catch(() => null)
-    if (!mod?.default) {
-      return {
-        tables: [],
-        error:
-          'SQLite viewer requires the optional better-sqlite3 native module. Run: npm i better-sqlite3 && npx electron-rebuild -f -w better-sqlite3'
-      }
-    }
-    const Database = mod.default
-    const db = new Database(dbPath, { readonly: true, fileMustExist: true })
+    const db = await openDatabase(dbPath)
     try {
-      const rows = db
-        .prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name`)
-        .all() as { name: string }[]
-      return { tables: rows.map((r) => r.name) }
+      const result = rowsFromExec(
+        db.exec(`SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name`)
+      )
+      return { tables: result.rows.map((row) => String(row.name)) }
     } finally {
       db.close()
     }

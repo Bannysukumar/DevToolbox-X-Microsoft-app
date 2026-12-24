@@ -7,6 +7,7 @@ import * as XLSX from 'xlsx'
 import { canvasToBytes, extractPdfText, renderPdfPages, summarizeText, textToMarkdown } from './pdfRender'
 import { runExtraPdfTool } from './pdfExtra'
 import { runUpstreamPdfTool } from './pdfUpstream'
+import { runInventoryPdfTool } from './pdfInventory'
 import { tiffToPdf } from './pdfFormats'
 import { base64ToBytes, baseName, bytesToBase64, parsePageOrder, parsePageSelection } from './pdfPages'
 
@@ -161,7 +162,7 @@ export async function runPdfTool(
   toolId: string,
   files: PdfInputFile[],
   options: PdfJobOptions,
-  extras?: { signaturePng?: Uint8Array; scans?: PdfInputFile[] }
+  extras?: { signaturePng?: Uint8Array; annotationPng?: Uint8Array; scans?: PdfInputFile[] }
 ): Promise<PdfJobResult> {
   switch (toolId) {
     case 'pdf-merge': {
@@ -579,6 +580,8 @@ export async function runPdfTool(
       if (extra) return extra
       const upstream = await runUpstreamPdfTool(toolId, files, options)
       if (upstream) return upstream
+      const inventory = await runInventoryPdfTool(toolId, files, options, extras)
+      if (inventory) return inventory
       throw new Error(`Unsupported PDF tool: ${toolId}`)
     }
   }

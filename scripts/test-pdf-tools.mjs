@@ -420,7 +420,22 @@ const cases = [
   { id: 'mobi-to-pdf', name: 'MOBI to PDF', files: ['sample.mobi'], expectFile: true, timeout: 45000 },
   { id: 'wpd-to-pdf', name: 'WordPerfect to PDF', files: ['sample.wpd'], expectFile: true, timeout: 45000 },
   { id: 'wps-to-pdf', name: 'WPS to PDF', files: ['sample.wps'], expectFile: true, timeout: 45000 },
-  { id: 'pdf-deskew', name: 'Deskew PDF', files: ['a.pdf'], expectFile: true, timeout: 45000 }
+  { id: 'pdf-deskew', name: 'Deskew PDF', files: ['a.pdf'], expectFile: true, timeout: 45000 },
+  { id: 'pdf-annotate', name: 'Annotate PDF', files: ['a.pdf'], expectFile: true, timeout: 45000 },
+  { id: 'pdf-filter-text', name: 'Filter Pages by Text', files: ['a.pdf'], options: { Text: 'Alpha' }, expectFile: true },
+  { id: 'pdf-filter-rotation', name: 'Filter Pages by Rotation', files: ['a.pdf'], options: { Degrees: '0' }, expectFile: true },
+  { id: 'pdf-filter-size', name: 'Filter Pages by Size', files: ['a.pdf'], expectFile: true },
+  { id: 'pdf-auto-redact', name: 'Auto Redact Text', files: ['a.pdf'], options: { Text: 'Alpha' }, expectFile: true },
+  { id: 'pdf-split-bookmarks', name: 'Split by Bookmarks', files: ['a.pdf'], expectFile: true },
+  { id: 'pdf-to-xml', name: 'PDF to XML', files: ['a.pdf'], expectFile: true, expectText: true },
+  { id: 'pdf-check-signature', name: 'Check Signature', files: ['a.pdf'], expectText: true },
+  { id: 'pdf-remove-signature', name: 'Remove Signature', files: ['a.pdf'], expectFile: true },
+  { id: 'pdf-remove-restrictions', name: 'Remove Restrictions', files: ['a.pdf'], expectFile: true, timeout: 45000 },
+  { id: 'pdf-fix-size', name: 'Fix Page Size', files: ['a.pdf'], options: { Size: 'a4' }, expectFile: true },
+  { id: 'pdf-rotate-custom', name: 'Rotate by Angle', files: ['a.pdf'], options: { Degrees: '90' }, expectFile: true },
+  { id: 'pdf-form-creator', name: 'Create Form Field', files: ['a.pdf'], options: { Text: 'fullName', Page: '1' }, expectFile: true },
+  { id: 'pdf-edit-attachments', name: 'Edit Attachments', files: ['attached.pdf'], expectFile: true, expectText: true },
+  { id: 'pdf-outline-fonts', name: 'Outline Fonts', files: ['a.pdf'], expectFile: true, timeout: 45000 }
 ]
 
 async function main() {
@@ -483,6 +498,10 @@ async function main() {
       if (testCase.files?.length) {
         await win.locator('input[type=file]').setInputFiles(testCase.files.map((name) => path.join(fixtureDir, name)))
         await win.waitForTimeout(250)
+      }
+      if (testCase.id === 'pdf-annotate') {
+        await win.locator('canvas').first().waitFor({ timeout: 20000 })
+        await win.waitForTimeout(600)
       }
       if (testCase.options) {
         for (const [label, value] of Object.entries(testCase.options)) {

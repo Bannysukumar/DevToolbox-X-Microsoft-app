@@ -259,8 +259,23 @@ export const TOOLS: ToolDefinition[] = [
   { id: 'mobi-to-pdf', name: 'MOBI to PDF', description: 'Convert a MOBI ebook into a PDF', category: 'pdf', keywords: ['mobi', 'pdf'] },
   { id: 'wpd-to-pdf', name: 'WordPerfect to PDF', description: 'Convert a WordPerfect file into a PDF', category: 'pdf', keywords: ['wpd', 'pdf'] },
   { id: 'wps-to-pdf', name: 'WPS to PDF', description: 'Convert a WPS document into a PDF', category: 'pdf', keywords: ['wps', 'pdf'] },
-  { id: 'pdf-deskew', name: 'Deskew PDF', description: 'Straighten skewed PDF pages locally', category: 'pdf', keywords: ['pdf', 'deskew'] }
+  { id: 'pdf-deskew', name: 'Deskew PDF', description: 'Straighten skewed PDF pages locally', category: 'pdf', keywords: ['pdf', 'deskew'] },
+  { id: 'pdf-annotate', name: 'Annotate PDF', description: 'Draw on a PDF page and stamp the marks into the file', category: 'pdf', keywords: ['pdf', 'annotate', 'draw', 'ink'] },
+  { id: 'pdf-filter-text', name: 'Filter Pages by Text', description: 'Keep only pages that contain the given text', category: 'pdf', keywords: ['pdf', 'filter', 'text'] },
+  { id: 'pdf-filter-rotation', name: 'Filter Pages by Rotation', description: 'Keep pages that use a chosen rotation', category: 'pdf', keywords: ['pdf', 'filter', 'rotation'] },
+  { id: 'pdf-filter-size', name: 'Filter Pages by Size', description: 'Keep pages that match the first page size', category: 'pdf', keywords: ['pdf', 'filter', 'size'] },
+  { id: 'pdf-auto-redact', name: 'Auto Redact Text', description: 'Black out every match of a search phrase', category: 'pdf', keywords: ['pdf', 'redact', 'auto'] },
+  { id: 'pdf-split-bookmarks', name: 'Split by Bookmarks', description: 'Split a PDF at top-level bookmarks', category: 'pdf', keywords: ['pdf', 'split', 'bookmarks'] },
+  { id: 'pdf-to-xml', name: 'PDF to XML', description: 'Export PDF page text as XML', category: 'pdf', keywords: ['pdf', 'xml'] },
+  { id: 'pdf-check-signature', name: 'Check Signature', description: 'Report whether a PDF contains a digital signature', category: 'pdf', keywords: ['pdf', 'signature', 'validate'] },
+  { id: 'pdf-remove-signature', name: 'Remove Signature', description: 'Remove signature fields from a PDF', category: 'pdf', keywords: ['pdf', 'signature', 'remove'] },
+  { id: 'pdf-remove-restrictions', name: 'Remove Restrictions', description: 'Remove PDF encryption and permission restrictions', category: 'pdf', keywords: ['pdf', 'restrictions', 'decrypt'] },
+  { id: 'pdf-fix-size', name: 'Fix Page Size', description: 'Fit every page onto A4, Letter, or Legal', category: 'pdf', keywords: ['pdf', 'page', 'size', 'a4'] },
+  { id: 'pdf-rotate-custom', name: 'Rotate by Angle', description: 'Rotate PDF pages by a custom angle', category: 'pdf', keywords: ['pdf', 'rotate', 'angle'] },
+  { id: 'pdf-form-creator', name: 'Create Form Field', description: 'Add a fillable text field to a PDF page', category: 'pdf', keywords: ['pdf', 'form', 'field'] },
+  { id: 'pdf-edit-attachments', name: 'Edit Attachments', description: 'List or remove files embedded in a PDF', category: 'pdf', keywords: ['pdf', 'attachments', 'edit'] },
+  { id: 'pdf-outline-fonts', name: 'Outline Fonts', description: 'Rebuild pages so text is stored as page images', category: 'pdf', keywords: ['pdf', 'fonts', 'outline'] }
 ]
 
-export const APP_VERSION = '1.0.1'
+export const APP_VERSION = '1.0.2'
 export const APP_NAME = 'DevToolbox X'
